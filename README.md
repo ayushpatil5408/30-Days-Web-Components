@@ -4,7 +4,7 @@
 
 A 30-day frontend coding challenge building interactive UI components and visual experiments with **HTML, CSS, JavaScript, and React**.
 
-![Progress](https://img.shields.io/badge/Progress-2%2F30_Days-56dcff?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-3%2F30_Days-7ef0c2?style=flat-square)
 ![Tech](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS%20%7C%20React-1f2430?style=flat-square)
 
 </div>
@@ -17,6 +17,7 @@ A 30-day frontend coding challenge building interactive UI components and visual
 | :---: | :--- | :--- | :---: |
 | **01** | [`Code_Sakura`](./Day_1) — Procedural 3D cherry blossom tree Web Component | HTML, CSS, Vanilla JS, Canvas 2D | <a href="./Day_1"><img src="./Day_1/assets/stage-petals.png" width="120" alt="Day 1 Code Sakura" /></a> |
 | **02** | [`3D Glass Carousel`](./Day_2) — Interactive 3D glassmorphic space carousel | HTML, CSS 3D, Vanilla JS | <a href="./Day_2"><img src="./Day_2/assets/carousel-mission-alpha.png" width="120" alt="Day 2 3D Glass Carousel" /></a> |
+| **03** | [`Deep-Sea Airlock OTP`](./Day_3) — Interactive SVG gear airlock OTP vault | HTML, CSS 3D, SVG, Vanilla JS | <a href="./Day_3"><img src="./Day_3/assets/state-open.png" width="100" alt="Day 3 Deep-Sea Airlock OTP" /></a> |
 
 ---
 
@@ -34,8 +35,14 @@ Each day lives in its own self-contained folder (`Day_1/`, `Day_2/`, …) with s
 │   └── README.md
 ├── Day_2/          # 3D Glass Carousel — Interactive CSS 3D space carousel
 │   ├── index.html
-│   ├── style.css
+│   ├── style1.css
 │   ├── script1.js
+│   ├── assets/
+│   └── README.md
+├── Day_3/          # Deep-Sea Airlock OTP — Interactive SVG gear vault
+│   ├── index1.html
+│   ├── style2.css
+│   ├── script2.js
 │   ├── assets/
 │   └── README.md
 └── README.md

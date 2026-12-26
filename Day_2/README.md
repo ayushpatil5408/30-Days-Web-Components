@@ -53,7 +53,7 @@
 ```text
 Day_2/
 ├── index.html   # Carousel markup, nav arrows, pagination container & script link
-├── style.css    # CSS 3D perspective, glassmorphic cards, active glow & reduced-motion
+├── style1.css   # CSS 3D perspective, glassmorphic cards, active glow & reduced-motion
 ├── script1.js   # Slide data, shortest-path 3D layout engine, keyboard & pointer drag
 ├── assets/      # Visual captures across active slides + 2×2 preview collage
 └── README.md    # Documentation for Day 2

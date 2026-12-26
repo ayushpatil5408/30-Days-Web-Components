@@ -1,0 +1,245 @@
+:root {
+    --bg: #04252f;
+    --panel: #0b3b47;
+    --text: #ecfbf7;
+    --muted: #93bcbb;
+    --accent: #ff9f6e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 0, #0f5663, var(--bg) 70%);
+    color: var(--text);
+    font-family: Georgia, serif;
+}
+
+.vault {
+    width: min(380px, 100%);
+    text-align: center;
+}
+
+.vault[data-state="denied"] {
+    --accent: #ff7a6b;
+    animation: shake .45s;
+}
+
+.vault[data-state="open"] {
+    --accent: #7ef0c2;
+}
+
+h1 {
+    font-size: 1.9rem;
+}
+
+p {
+    margin-top: 8px;
+    color: var(--muted);
+    min-height: 2.8em;
+}
+
+.door {
+    position: relative;
+    width: min(290px, 82%);
+    aspect-ratio: 1;
+    margin: 14px auto 30px;
+    perspective: 900px;
+}
+
+.inside {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 5rem;
+    background: radial-gradient(circle, #fff, #7ef0c2 30%, #0b5a52 75%);
+    opacity: 0;
+    transition: opacity .4s;
+    color: #04252f;
+}
+
+[data-state="open"] .inside {
+    opacity: 1;
+    box-shadow: 0 0 70px #7ef0c2;
+}
+
+.hatch {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transition: transform 1.2s .5s cubic-bezier(.7, 0, .2, 1);
+    filter: drop-shadow(0 14px 18px #0008);
+}
+
+.hatch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+[data-state="open"] .hatch {
+    transform: rotateY(-105deg);
+}
+
+.gear {
+    transform: rotate(calc(var(--turn, 0deg) * var(--dir)));
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+[data-state="checking"] .gear {
+    --turn: 720deg !important;
+    transition: transform 1.4s ease-in-out;
+}
+
+.teeth {
+    fill: none;
+    stroke: #c99a5b;
+    stroke-width: 8;
+}
+
+.body {
+    fill: #a87c45;
+    stroke: #e8c48c;
+    stroke-width: 2;
+}
+
+.spoke {
+    stroke: #4c3820;
+    stroke-width: 5;
+}
+
+.pip {
+    fill: #123;
+    stroke: #e4eeec;
+    stroke-width: 1.5;
+    transition: fill .2s;
+}
+
+.pip.on {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 5px var(--accent));
+}
+
+#bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#bubbles b {
+    position: absolute;
+    bottom: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid #cffff4;
+    opacity: 0;
+}
+
+[data-state="checking"] #bubbles b,
+[data-state="open"] #bubbles b {
+    animation: rise 2s linear infinite;
+}
+
+.code {
+    display: block;
+    position: relative;
+}
+
+.code input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: text;
+    z-index: 1;
+}
+
+.cells {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.cells i {
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 1.6rem;
+    background: var(--panel);
+    border-bottom: 3px solid var(--muted);
+    border-radius: 6px 6px 0 0;
+}
+
+.cells i.filled,
+.code input:focus+.cells i.active {
+    border-color: var(--accent);
+}
+
+.code input:focus+.cells i.active {
+    outline: 2px solid var(--accent);
+}
+
+button {
+    margin-top: 24px;
+    padding: 12px 24px;
+    font: inherit;
+    border: 0;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--bg);
+    cursor: pointer;
+}
+
+button:disabled {
+    background: none;
+    color: var(--muted);
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+@keyframes shake {
+
+    20%,
+    60% {
+        translate: -10px;
+    }
+
+    40%,
+    80% {
+        translate: 10px;
+    }
+}
+
+@keyframes rise {
+    20% {
+        opacity: .8;
+    }
+
+    to {
+        translate: 0 -300px;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

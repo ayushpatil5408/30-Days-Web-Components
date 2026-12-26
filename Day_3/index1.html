@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep-sea airlock OTP</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+  <main class="vault" id="vault" data-state="idle">
+    <h1 id="title">Open the airlock</h1>
+    <p id="status" role="status">Enter the 6-digit code. Demo code: 314159</p>
+
+    <div class="door">
+      <div class="inside"><span>✓</span></div>
+      <div class="hatch">
+        <svg viewBox="-110 -110 220 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="steel" cx="35%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#e4eeec" />
+              <stop offset=".55" stop-color="#7f9996" />
+              <stop offset="1" stop-color="#2d4548" />
+            </radialGradient>
+          </defs>
+          <circle r="104" fill="url(#steel)" />
+          <circle r="82" fill="#08303b" stroke="#c99a5b" stroke-width="6" />
+          <g id="gears"></g>
+          <g id="pips"></g>
+        </svg>
+      </div>
+      <div id="bubbles" aria-hidden="true"></div>
+    </div>
+
+    <label class="code">
+      <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code">
+      <span class="cells" id="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </label>
+
+    <button id="action" type="button" disabled>Resend code in 30s</button>
+  </main>
+  <script src="script2.js"></script>
+</body>
+
+</html>
