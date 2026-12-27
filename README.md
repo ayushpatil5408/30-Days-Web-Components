@@ -4,7 +4,7 @@
 
 A 30-day frontend coding challenge building interactive UI components and visual experiments with **HTML, CSS, JavaScript, and React**.
 
-![Progress](https://img.shields.io/badge/Progress-3%2F30_Days-7ef0c2?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-4%2F30_Days-ffb13d?style=flat-square)
 ![Tech](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS%20%7C%20React-1f2430?style=flat-square)
 
 </div>
@@ -18,6 +18,7 @@ A 30-day frontend coding challenge building interactive UI components and visual
 | **01** | [`Code_Sakura`](./Day_1) — Procedural 3D cherry blossom tree Web Component | HTML, CSS, Vanilla JS, Canvas 2D | <a href="./Day_1"><img src="./Day_1/assets/stage-petals.png" width="120" alt="Day 1 Code Sakura" /></a> |
 | **02** | [`3D Glass Carousel`](./Day_2) — Interactive 3D glassmorphic space carousel | HTML, CSS 3D, Vanilla JS | <a href="./Day_2"><img src="./Day_2/assets/carousel-mission-alpha.png" width="120" alt="Day 2 3D Glass Carousel" /></a> |
 | **03** | [`Deep-Sea Airlock OTP`](./Day_3) — Interactive SVG gear airlock OTP vault | HTML, CSS 3D, SVG, Vanilla JS | <a href="./Day_3"><img src="./Day_3/assets/state-open.png" width="100" alt="Day 3 Deep-Sea Airlock OTP" /></a> |
+| **04** | [`Particle Morph Theme Switch`](./Day_4) — Tactile dark/light switch with pixel particle morph & orbiting glow | HTML, CSS `color-mix()`, Canvas 2D, JS | <a href="./Day_4"><img src="./Day_4/assets/state-dark.png" width="120" alt="Day 4 Theme Switch" /></a> |
 
 ---
 
@@ -43,6 +44,12 @@ Each day lives in its own self-contained folder (`Day_1/`, `Day_2/`, …) with s
 │   ├── index1.html
 │   ├── style2.css
 │   ├── script2.js
+│   ├── assets/
+│   └── README.md
+├── Day_4/          # Particle Morph Theme Switch — Canvas 2D + CSS color-mix()
+│   ├── index3.html
+│   ├── style3.css
+│   ├── script3.js
 │   ├── assets/
 │   └── README.md
 └── README.md
