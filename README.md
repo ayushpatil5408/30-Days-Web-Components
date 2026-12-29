@@ -4,7 +4,7 @@
 
 A 30-day frontend coding challenge building interactive UI components and visual experiments with **HTML, CSS, JavaScript, and React**.
 
-![Progress](https://img.shields.io/badge/Progress-5%2F30_Days-4fc3e8?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-6%2F30_Days-1fbf9f?style=flat-square)
 ![Tech](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS%20%7C%20React-1f2430?style=flat-square)
 
 </div>
@@ -20,6 +20,7 @@ A 30-day frontend coding challenge building interactive UI components and visual
 | **03** | [`Deep-Sea Airlock OTP`](./Day_3) — Interactive SVG gear airlock OTP vault | HTML, CSS 3D, SVG, Vanilla JS | <a href="./Day_3"><img src="./Day_3/assets/state-open.png" width="100" alt="Day 3 Deep-Sea Airlock OTP" /></a> |
 | **04** | [`Particle Morph Theme Switch`](./Day_4) — Tactile dark/light switch with pixel particle morph & orbiting glow | HTML, CSS `color-mix()`, Canvas 2D, JS | <a href="./Day_4"><img src="./Day_4/assets/state-dark.png" width="120" alt="Day 4 Theme Switch" /></a> |
 | **05** | [`Jack Frost Toggle`](./Day_5) — Warm-to-frozen toggle with `@property` frost wipe, SVG snowflake & icicles | HTML, CSS `@property`, SVG, Vanilla JS | <a href="./Day_5"><img src="./Day_5/assets/state-frozen.png" width="120" alt="Day 5 Jack Frost Toggle" /></a> |
+| **06** | [`Santa's Sleigh Toggle`](./Day_6) — Festive night-sky switch with flying sleigh, aurora & glowing village | HTML, CSS, SVG, Vanilla JS | <a href="./Day_6"><img src="./Day_6/assets/state-takeoff.png" width="120" alt="Day 6 Santa's Sleigh Toggle" /></a> |
 
 ---
 
@@ -57,6 +58,12 @@ Each day lives in its own self-contained folder (`Day_1/`, `Day_2/`, …) with s
 │   ├── index4.html
 │   ├── style4.css
 │   ├── script4.js
+│   ├── assets/
+│   └── README.md
+├── Day_6/          # Santa's Sleigh Toggle — Aurora, glowing village & sleigh FX
+│   ├── index5.html
+│   ├── style5.css
+│   ├── script5.js
 │   ├── assets/
 │   └── README.md
 └── README.md
