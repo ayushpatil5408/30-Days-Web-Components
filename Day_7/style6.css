@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* each mood only changes these colours */
+body {
+    --page: #d3e3f8;
+    --track: #93abd4;
+    --rim: #e4efff;
+    --ink: #1f2b55;
+}
+
+body[data-face="peek"],
+body[data-face="grumpy"] {
+    --page: #e9def2;
+    --track: #c3a5c6;
+    --rim: #f4ecfb;
+}
+
+body[data-face="yawn"] {
+    --page: #fbdde6;
+    --track: #e9a0b0;
+    --rim: #fdeee9;
+    --ink: #4a2028;
+}
+
+body[data-face="happy"] {
+    --page: #fde8cf;
+    --track: #f7ae80;
+    --rim: #ffecd6;
+    --ink: #4a2414;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Newsreader, Georgia, serif;
+    transition: background .6s, color .6s;
+}
+
+main {
+    display: grid;
+    justify-items: center;
+    gap: 56px;
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 28px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    margin: 10px auto 0;
+    background: #d9778a;
+}
+
+/* 100em wide, 44em tall: change font-size to resize everything */
+.toggle {
+    font-size: min(3.8px, .9vw);
+    position: relative;
+    width: 100em;
+    height: 44em;
+    border: 0;
+    border-radius: 22em;
+    background: var(--rim);
+    box-shadow: 0 4em 7em #0003, inset 0 1em 1em #fff, inset 0 -1.5em 2em #0001;
+    cursor: pointer;
+    transition: background .6s;
+}
+
+.toggle:focus-visible {
+    outline: 2px solid #c2102c;
+    outline-offset: 3em;
+}
+
+.track {
+    position: absolute;
+    inset: 5em;
+    border-radius: 17em;
+    background: var(--track);
+    box-shadow: inset 0 2em 4em #0005;
+    transition: background .6s;
+}
+
+.santa {
+    position: absolute;
+    left: 6em;
+    top: 0;
+    width: 38em;
+    height: 38em;
+    transition: transform 1s cubic-bezier(.6, 0, .35, 1.25);
+}
+
+.santa svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 2em 2em #0004);
+    transform-origin: 50% 100%;
+}
+
+.toggle[aria-checked="true"] .santa {
+    transform: translateX(50em);
+}
+
+/* show only what belongs to the current face */
+.eyes,
+.mouth,
+.smile,
+.hands,
+.blush {
+    opacity: 0;
+}
+
+[data-face="sleep"] .sleep,
+[data-face="peek"] .peek,
+[data-face="yawn"] .yawn,
+[data-face="happy"] .happy,
+[data-face="grumpy"] .grumpy {
+    opacity: 1;
+}
+
+[data-face="yawn"] .mouth,
+[data-face="yawn"] .hands {
+    opacity: 1;
+}
+
+[data-face="happy"] .smile,
+[data-face="happy"] .blush {
+    opacity: 1;
+}
+
+[data-face="sleep"] .blush,
+[data-face="grumpy"] .blush {
+    opacity: .4;
+}
+
+[data-face="sleep"] .santa svg {
+    animation: breathe 2.4s ease-in-out infinite;
+}
+
+[data-face="yawn"] .santa svg {
+    animation: stretch .8s ease-in-out;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.03, .96) rotate(-3deg);
+    }
+}
+
+@keyframes stretch {
+    50% {
+        transform: scale(.9, 1.15) rotate(5deg);
+    }
+}
+
+.zzz,
+.sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    font-style: normal;
+}
+
+[data-face="sleep"] .zzz,
+[data-face="happy"] .sparkles {
+    opacity: 1;
+}
+
+.zzz i {
+    position: absolute;
+    top: 2em;
+    left: 42em;
+    font: bold 5em sans-serif;
+    color: #5b76ad;
+    animation: rise 2.4s infinite;
+}
+
+.zzz i:nth-child(2) {
+    animation-delay: .8s;
+}
+
+.zzz i:nth-child(3) {
+    animation-delay: 1.6s;
+}
+
+@keyframes rise {
+    from {
+        transform: translate(0, .5em) scale(.6);
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(1.6em, -1.4em) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.sparkles i {
+    position: absolute;
+    font-style: normal;
+    font-size: 5em;
+    color: #fff;
+    animation: twinkle 1.2s infinite;
+}
+
+.sparkles i:nth-child(1) {
+    left: 9.5em;
+    top: 1em;
+}
+
+.sparkles i:nth-child(2) {
+    left: 18.5em;
+    top: 0;
+    animation-delay: .4s;
+}
+
+.sparkles i:nth-child(3) {
+    left: 19em;
+    top: 4em;
+    animation-delay: .8s;
+}
+
+@keyframes twinkle {
+    50% {
+        transform: scale(.4);
+        opacity: .3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
