@@ -4,7 +4,7 @@
 
 A 30-day frontend coding challenge building interactive UI components and visual experiments with **HTML, CSS, JavaScript, and React**.
 
-![Progress](https://img.shields.io/badge/Progress-7%2F30_Days-f7ae80?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-8%2F30_Days-ff2463?style=flat-square)
 ![Tech](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS%20%7C%20React-1f2430?style=flat-square)
 
 </div>
@@ -22,6 +22,7 @@ A 30-day frontend coding challenge building interactive UI components and visual
 | **05** | [`Jack Frost Toggle`](./Day_5) — Warm-to-frozen toggle with `@property` frost wipe, SVG snowflake & icicles | HTML, CSS `@property`, SVG, Vanilla JS | <a href="./Day_5"><img src="./Day_5/assets/state-frozen.png" width="120" alt="Day 5 Jack Frost Toggle" /></a> |
 | **06** | [`Santa's Sleigh Toggle`](./Day_6) — Festive night-sky switch with flying sleigh, aurora & glowing village | HTML, CSS, SVG, Vanilla JS | <a href="./Day_6"><img src="./Day_6/assets/state-takeoff.png" width="120" alt="Day 6 Santa's Sleigh Toggle" /></a> |
 | **07** | [`Sleepy Santa Toggle`](./Day_7) — Expressive 5-mood SVG Santa switch with breathing, yawn & sparkle sequences | HTML, CSS, SVG, Vanilla JS | <a href="./Day_7"><img src="./Day_7/assets/state-happy.png" width="120" alt="Day 7 Sleepy Santa Toggle" /></a> |
+| **08** | [`Merry Neon Toggle`](./Day_8) — Dual-stroke SVG neon brick-wall switch with flicker & Web Animations sparks | HTML, CSS, SVG, Vanilla JS | <a href="./Day_8"><img src="./Day_8/assets/state-merry.png" width="120" alt="Day 8 Merry Neon Toggle" /></a> |
 
 ---
 
@@ -71,6 +72,12 @@ Each day lives in its own self-contained folder (`Day_1/`, `Day_2/`, …) with s
 │   ├── index6.html
 │   ├── style6.css
 │   ├── script6.js
+│   ├── assets/
+│   └── README.md
+├── Day_8/          # Merry Neon Toggle — Dual-stroke SVG neon & spark FX
+│   ├── index7.html
+│   ├── style7.css
+│   ├── script7.js
 │   ├── assets/
 │   └── README.md
 └── README.md

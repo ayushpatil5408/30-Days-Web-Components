@@ -1,0 +1,214 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    --c: #14d4f8;
+    /* neon colour: cyan = chill */
+    --wall: #0e4a73;
+    min-height: 100vh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #08090d;
+    color: #e6fbff;
+    font-family: Newsreader, Georgia, serif;
+}
+
+body.merry-on {
+    --c: #ff2463;
+    --wall: #5c2028;
+    color: #ffeef3;
+}
+
+body.switching {
+    --c: #aab6dc;
+    --wall: #15161c;
+}
+
+/* brick wall: a colour glow with mortar lines drawn over it */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: var(--wall);
+    transition: background-color .5s;
+    -webkit-mask: radial-gradient(circle at 50% 42%, #000, #0004 45%, #0002);
+    mask: radial-gradient(circle at 50% 42%, #000, #0004 45%, #0002);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='40'%3E%3Cpath d='M0 1h44M0 21h44M1 1v20M23 21v20' stroke='%23000' stroke-opacity='.65' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 56px;
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 30px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1px;
+    margin: 10px auto 0;
+    background: #c2465f;
+}
+
+.toggle {
+    width: min(380px, 92vw);
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+}
+
+.toggle:focus-visible {
+    outline: 2px solid var(--c);
+    outline-offset: 8px;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.board {
+    fill: #050507;
+    stroke: #16171d;
+    stroke-width: 5;
+}
+
+/* neon = thick coloured stroke + thin white centre + soft glow */
+.tube,
+.core {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke .35s;
+}
+
+.tube {
+    stroke: var(--c);
+    stroke-width: 9;
+}
+
+.core {
+    stroke: #fff;
+    stroke-width: 3;
+}
+
+.glow {
+    filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 9px var(--c));
+}
+
+text {
+    font: 82px "Great Vibes", cursive;
+    text-anchor: middle;
+    fill: #fff;
+    stroke: var(--c);
+    stroke-width: 3.5;
+    paint-order: stroke;
+}
+
+.holly .tube {
+    stroke: #17e88f;
+}
+
+/* lit and unlit signs */
+.merry,
+.chill {
+    transition: opacity .35s;
+}
+
+.merry {
+    opacity: .1;
+}
+
+.toggle[aria-checked="false"] .chill,
+.toggle[aria-checked="true"] .merry {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--c));
+}
+
+.toggle[aria-checked="true"] .chill {
+    opacity: .1;
+}
+
+.knob {
+    transition: transform .8s cubic-bezier(.65, 0, .35, 1);
+}
+
+.icon {
+    transition: opacity .3s .25s;
+}
+
+.santa {
+    opacity: 0;
+}
+
+.toggle[aria-checked="true"] .knob {
+    transform: translateX(234px);
+}
+
+.toggle[aria-checked="true"] .santa {
+    opacity: 1;
+}
+
+.toggle[aria-checked="true"] .snow {
+    opacity: 0;
+}
+
+/* tube flicker while it warms up */
+.flicker svg {
+    animation: flicker .45s steps(1) .7s;
+}
+
+@keyframes flicker {
+
+    20%,
+    60% {
+        opacity: .45;
+    }
+
+    40%,
+    80% {
+        opacity: 1;
+    }
+}
+
+.spark {
+    position: fixed;
+    z-index: 2;
+    width: 2px;
+    height: 9px;
+    border-radius: 2px;
+    background: #ffe7c2;
+    box-shadow: 0 0 6px #ff9a5a;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

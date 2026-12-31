@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merry Neon Toggle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Newsreader&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style7.css">
+</head>
+
+<body>
+    <main>
+        <button class="toggle" role="switch" aria-checked="false" aria-label="Merry or chill">
+            <svg viewBox="0 0 500 243">
+                <!-- shapes are defined once, then drawn twice: coloured tube + white core -->
+                <defs>
+                    <rect id="ring" x="25" y="27" width="449" height="190" rx="95" />
+                    <circle id="orb" cx="146" cy="121" r="76" />
+                    <g id="flake"></g>
+                    <g id="hat">
+                        <path d="M118 135C118 75 170 68 183 122M164 100q18 4 19 22" />
+                        <rect x="111" y="138" width="68" height="17" rx="8.5" />
+                        <circle cx="188" cy="126" r="9" />
+                    </g>
+                    <path id="leaves" d="M141 67Q122 49 103 62Q120 80 141 67M153 67Q172 49 191 62Q174 80 153 67" />
+                    <g id="berries">
+                        <circle cx="143" cy="72" r="5" />
+                        <circle cx="151" cy="72" r="5" />
+                        <circle cx="147" cy="65" r="5" />
+                    </g>
+                </defs>
+
+                <rect class="board" x="2" y="2" width="496" height="239" rx="119" />
+
+                <g class="merry">
+                    <text x="150" y="160" textLength="172" lengthAdjust="spacingAndGlyphs">merry</text>
+                    <g class="holly">
+                        <use href="#leaves" class="tube" />
+                        <use href="#leaves" class="core" />
+                    </g>
+                    <g class="berry">
+                        <use href="#berries" class="tube" />
+                        <use href="#berries" class="core" />
+                    </g>
+                </g>
+                <g class="chill">
+                    <text x="369" y="143" textLength="128" lengthAdjust="spacingAndGlyphs">chill</text>
+                </g>
+
+                <g class="glow">
+                    <use href="#ring" class="tube" />
+                    <use href="#ring" class="core" />
+                    <g class="knob">
+                        <use href="#orb" class="tube" />
+                        <use href="#orb" class="core" />
+                        <g class="icon snow">
+                            <use href="#flake" class="tube" />
+                            <use href="#flake" class="core" />
+                        </g>
+                        <g class="icon santa">
+                            <use href="#hat" class="tube" />
+                            <use href="#hat" class="core" />
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </button>
+    </main>
+    <script src="script7.js"></script>
+</body>
+
+</html>
